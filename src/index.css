@@ -92,6 +92,29 @@ button.donate:disabled, button.donate[disabled] {
     cursor: not-allowed;
 }
 
+a.donateLink {
+    white-space: nowrap;
+    border: 0;
+    display: inline-block;
+    padding: 0 14px;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, .11), 0 1px 3px rgba(50, 50, 93, .08);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    background-color: #C179B9;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+a.donateLink:hover, a.donateLink:focus {
+    color: #fff;
+    background-color: #CC91C5;
+}
+
 label {
     font-weight: bold;
     letter-spacing: 0.025em;

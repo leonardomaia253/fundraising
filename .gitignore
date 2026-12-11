@@ -5,14 +5,20 @@
 /server/node_modules
 
 # secret keys
-/src/constants.js
-/server/constants.js
+/.env
+/.env.*
+!/.env.example
+/server/.env
+/server/.env.*
+!/server/.env.example
 
 # testing
 /coverage
 
 # production
 /build
+/dist
+/server/dist
 /src/page/images
 /public/images
 

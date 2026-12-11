@@ -1,16 +1,12 @@
-/*
+// Copy these values to your environment instead of creating a constants.js file.
+// Never expose Stripe secret keys in the browser or commit them to source control.
+// For local development, configure these variables in your shell or a private .env file.
+// Required: STRIPE_SECRET_KEY_TEST=sk_test_...
+// Live mode requires STRIPE_TEST_MODE=false and STRIPE_SECRET_KEY_LIVE=sk_live_...
+// Optional: PORT=3001, AWS_REGION=us-east-1, DONATIONS_TABLE=Donations
+// Optional: ALLOWED_ORIGINS=http://localhost:3000, DONATION_CURRENCY=usd
+// Optional: MIN_DONATION_CENTS=100, MAX_DONATION_CENTS=1000000
 
-These are constants used in the backend app. Change these to meet your needs, and rename the file to constants.js
-
-*/
-
-const ServerConstants = {
-    STRIPE_PK_TEST: "pk_test_yourtestpublishablekey",
-    STRIPE_SK_TEST: "sk_test_yourtestsecretkey",
-    STRIPE_PK_PROD: "pk_yourprodpublishablekey",
-    STRIPE_SK_PROD: "sk_yourprodsecretkey",
-    STRIPE_TEST_MODE: true, // Set this to false to stop using the Stripe testing environment
-    PAYMENT_SERVER_URL: "http://localhost:3001"
+module.exports = {
+    note: "See README.md for the server environment variables."
 };
-
-module.exports = ServerConstants;

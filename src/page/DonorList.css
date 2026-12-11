@@ -56,8 +56,22 @@
     font-weight: bold;
 }
 
-.containerDonorList button.donate {
-    width: 250px;
-    padding: 6px 0;
-    height: inherit;
+.loadMoreDonations {
+    width: 100%;
+    margin: 16px 0;
+    padding: 10px 12px;
+    border: 1px solid #c179b9;
+    border-radius: 4px;
+    color: #6e3e68;
+    background: #fff;
+    cursor: pointer;
+}
+
+.loadMoreDonations:focus-visible {
+    outline: 3px solid #4c4c4c;
+    outline-offset: 2px;
+}
+
+.loadMoreDonations:disabled {
+    cursor: wait;
 }

@@ -1,131 +1,83 @@
 # Fundraiser
 
-Fundraiser is a platform to raise funds with an easy and beautiful interface. The only fees are those you pay to Stripe.
+**English** | [Português](README.pt-BR.md)
 
-It is built with React, Express, and Node. Currently, data is stored in DynamoDB but could easily be adapted to any NoSQL platform that accepts JSON documents (like MongoDB). With some minor re-writes, it could use MySQL.
+Fundraiser is an open-source donation campaign website built with React, Express, Stripe, and Amazon DynamoDB. It provides a campaign story, public donation totals, donor messages, social sharing, and card donations.
 
-> This project is still in active development, so there will be many updates and possibly breaking changes to come
+> **Project status:** Payment processing now uses server-validated Stripe PaymentIntents with idempotent DynamoDB persistence and a signed webhook. Before accepting real donations, configure production credentials and webhook delivery, review local laws and tax obligations, and complete the deployment checklist in [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md).
 
-## Purpose and Features
+## Features
 
-In short, I needed a way to raise funds for an important cause without paying more than I had to in fees. With Fundraiser, you pay only the Stripe fees (currently 2.9% + 30&cent; per transaction).
-
-### Features
-
-* A beautiful space to tell your story
-* Highlight your donors, either by name or anonymously
-* Clearly detail fees
-* Super fast and responsive design
-* Handles payments via [Stripe](https://stripe.com/)
-* Easy social sharing
-* Open source, so adapt it to your needs
-
-
-### Background
-
-In August 2017, a family member approached me to talk fundraising. They had established a college fund for a very special family, and wanted a way to accept donations from others.
-
-Platforms like [Kickstarter](https://www.kickstarter.com/), [Indiegogo](https://www.indiegogo.com/), and [everydayhero](https://www.everydayhero.com/) are great for attracting attention to important campaigns, but they charge high fees. Including credit processing fees, they both charge around 8%. That money goes toward supporting the platform, and not the cause. And that's fine if raising funds for a for-profit venture, but my mission is non-profit.
-
-Then come the do-it-yourself options. There are many HTML templates out there, some free and others not. However, they lack any behind-the-scenes logic to actually handle donations. Adding a PayPal button is easy, but that doesn't allow donors to track campaign progress.
-
-It is for all of these reasons I created Fundraiser.
-
-It's entirely open source and yours to use as you wish. I think it's also an example of how easy it can be to develop cool, interactive stuff in React.
-
-I hope you find it useful, and I hope you will consider [contributing](#Contributing) to the project as well.
-
-
-## Getting Started
-
-### Prerequisites
-
-* Node 6.11.0 (might work on older versions, but untested)
-* NPM 3.10.10
-* Amazon DynamoDB instance, with IAM role configured and credentials added to `~/.aws/credentials`
-
-### Step-by-Step
-
-1. Clone the Fundraiser repository from GitHub, change to the new directory, and install required dependencies (for both client and server)
-```bash
-git clone git@github.com:lemworld/fundraiser.git
-cd fundraiser/
-npm install
-cd server/
-npm install
-cd ../
-```
-
-2. You'll need to edit the constants file for each client and server, substituting your own values. Start off by copying the example constants files:
-```bash
-cp src/constants-example.js src/constants.js
-cp server/constants-example.js server/constants.js
-```
-
-3. Open the **client** constants file in your favorite text editor (we'll use `nano` here)
-```bash
-nano src/constants.js
-```
-Substitute your own Stripe credentials and server address here
-```js
-const AppConstants = {
-    STRIPE_PK_TEST: "pk_test_yourtestpublishablekey",
-    STRIPE_PK_PROD: "pk_yourprodpublishablekey",
-    STRIPE_TEST_MODE: true, // Set this to false to stop using the Stripe testing environment
-    PAYMENT_SERVER_URL: "http://localhost:3001"
-};
-```
-There are several other strings in this file you can edit to customize the site for your needs.
-
-4. Open the **server** constants file in your favorite text editor
-```bash
-nano server/constants.js
-```
-Substitute your own Stripe credentials and server address here
-```js
-const ServerConstants = {
-    STRIPE_PK_TEST: "pk_test_yourtestpublishablekey",
-    STRIPE_SK_TEST: "sk_test_yourtestsecretkey",
-    STRIPE_PK_PROD: "pk_yourprodpublishablekey",
-    STRIPE_SK_PROD: "sk_yourprodsecretkey",
-    STRIPE_TEST_MODE: true, // Set this to false to stop using the Stripe testing environment
-    PAYMENT_SERVER_URL: "http://localhost:3001"
-};
-```
-
-5. Run the `create-table` script to create the Donations table in DynamoDB. If you run into any authentication errors, make sure you have your IAM credentials in `~/.aws/credentials`.
-```bash
-node server/create-table.js
-```
-
-6. Launch both client and server with one command (we use Concurrently to make this happen)
-```bash
-npm start
-```
+- Campaign story and configurable campaign details
+- Donation total and donor list, with anonymous display support
+- Stripe PaymentIntents and card authentication
+- Signed Stripe webhook for payment persistence
+- Social sharing links
+- DynamoDB-backed donation records
 
 ## Technology
 
-* Bootstrapped with [Create React App](https://github.com/facebookincubator/create-react-app)
-* Graduation cap favicon comes from [icons8](https://icons8.com/icon/1538/graduation-cap)
-* Stripe integration via [react-stripe-elements](https://github.com/stripe/react-stripe-elements)
+- React 19 and Vite
+- Express 5
+- Stripe PaymentIntents with Stripe.js Elements
+- Amazon DynamoDB through AWS SDK for JavaScript v3
 
+## Requirements
 
-## Todo List
+- Node.js 20.19.0 or newer and pnpm 11.25.0
+- AWS credentials with access to the configured DynamoDB table and region
+- Stripe API test keys for development; keep secret keys on the server
 
-It would be nice to build the following, to help future-proof Fundraiser and make it easier for anyone to deploy.
+## Local setup
 
-* Admin interface, make it easier to:
-    * Set Stripe credentials
-    * Change the headline, story, and other text elements
-    * Manage donations (add, edit, delete)
-    * Manually add offline donations (e.g. check, cash)
-* Dynamically generate social media-related META tags
-* Add paging for the donations list when it grows beyond a certain length
-* Photo carousel or album at the top for displaying multiple photos
-* Create an area to add any required legal disclosures
-* Add to README any links to actual production uses of Fundraiser
+1. Clone the repository, copy the environment templates, and install dependencies:
 
+   ```powershell
+   git clone https://github.com/lemworld/fundraiser.git
+   cd fundraiser
+   Copy-Item .env.example .env
+   Copy-Item server/.env.example server/.env
+   pnpm install
+   pnpm --dir server install
+   ```
+
+2. Set `VITE_STRIPE_PUBLISHABLE_KEY` in the root `.env`. Set `STRIPE_SECRET_KEY_TEST` and `STRIPE_WEBHOOK_SECRET` in `server/.env`. Never place secret keys in a `VITE_` variable or client file. Customize the campaign content in `src/constants.js`.
+
+3. Configure AWS credentials through the standard AWS credential chain. Set `AWS_REGION` and `DONATIONS_TABLE` in `server/.env` if you do not want the defaults (`us-east-1` and `Donations`).
+
+4. Create the DynamoDB table if it does not already exist. New tables include the donation index and summary record model, and the script waits until both are active:
+
+   ```powershell
+   pnpm --dir server create-table
+   ```
+
+   For an existing table, stop the API, run `pnpm --dir server migrate-table`, wait for the backfill to finish, and then restart the API. This adds the chronological index and rebuilds campaign totals. Review DynamoDB capacity and back up existing data before migration. The migration uses `created` timestamps from existing donation records.
+
+5. Configure a Stripe webhook endpoint at `/api/stripe/webhook` for `payment_intent.succeeded`. Put its signing secret in `server/.env` as `STRIPE_WEBHOOK_SECRET`.
+
+6. Start the client and API together:
+
+   ```powershell
+   pnpm start
+   ```
+
+The client runs on port `3000` and proxies `/api` to the API on port `3001`. For deployments behind a reverse proxy, set `TRUST_PROXY_HOPS` to the number of trusted proxy hops. Set `ALLOWED_ORIGINS` to the exact public frontend origins.
+
+## Payment and privacy notes
+
+- Donation amounts are sent as integer cents and validated by the server. The browser does not set the charge amount.
+- The full amount entered is charged. Stripe processing fees are deducted from the donation; exact fees depend on account, payment method, and region.
+- Names, email addresses, and optional messages are stored with donation records. The public endpoint excludes email and hides names when anonymous display is selected.
+- Webhook confirmation is required for reliable payment persistence. Failed webhook delivery must be monitored and retried by Stripe.
+
+## Project improvement plan
+
+See [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md) for audit findings, completed code changes, and remaining infrastructure work.
 
 ## Contributing
 
-Please send in your PRs!
+Contributions are welcome. Open an issue for substantial changes and include focused verification for changed behavior.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md).
